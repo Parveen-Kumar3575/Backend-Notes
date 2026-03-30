@@ -1,0 +1,51 @@
+1) What is client server architecture ?
+    client-server architecture is a system design where the client sends request to server and the server process the request
+    and gives response to client over the network. 
+
+2) Explain internal working of CS architecture ? 
+    client sends an HTTP request.
+    DNS resolves the domain to IP.
+    TCP connection is establish .
+    server processes the request.
+    server interact with database.
+    response is sent back.
+    client renders the response. 
+
+
+3) Frontend and backend 
+    frontend wo part hota hai jo user directly dekhta hai aur interact krta hai.
+    jaise : UI, button, input, colors, client side logic 
+    technologies - html, css, js , react, angular 
+    runs on the browser.
+
+    Backend wo hota hai jo directly nahi dikhta but system ka brain hota hai .
+    jaise : handling business logic, authentication, database interaction, API integeration.
+    technologies - node, express, php, laravel 
+    runs on the server . 
+
+4) Node and Express 
+    Node :- node is a runtime environment , jo help krta hai js ko outside the browser run hone k lie. 
+            pehle js sirf browser me hi chlta tha, hum isse sirf frontend hi bana skte the but node k aane se ab hum isme , 
+            backend b bana skte hai .
+
+    Express :- express is light web framework , it is built on top of node that simplifies routing, request handling, and backend 
+                application development. 
+
+
+5) WHAT IS SERVER ?
+    server ek system hota hai jo other system ko service provide krta hai over a network. server can be software or hardware.
+
+    a) server as software 
+        server ek software ho skta hai jo : 
+            - request accept kare 
+            - data process kare
+            - response bheje 
+            - Examples : node, express, Django
+
+    b) server as hardware 
+        server ek physical machine b ho skta hai : 
+            - 24/7 chalta hai 
+            - high functionalities ram vgerah 
+            - data center me hota hai  
+
+        Companies jaise Amazon aur Google apne data centers me powerful server machines use karti hain.  

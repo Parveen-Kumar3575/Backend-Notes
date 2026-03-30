@@ -1,0 +1,33 @@
+1) What is mongoDB ?
+
+2) Steps to create and connect mongoDB
+    1) start mongosh in cmd 
+        mongosh command 
+
+
+    2) install mongosse package and require("mongoose")
+    3) create schema -define the structure 
+        let userSchema = new mongoose.schema({
+            {key : value}, {key : value}
+        })
+
+
+    4) create model - using schema 
+
+        let User = mongoose.model("collectionName",userSchema)
+
+    5) connect mongoDB with nodejs 
+        mongoose.connect("adress/dbName") which return a promise can be written as 
+                                            mongoose.connect("").then(()=>{}).catch(()=>{})
+
+    6) CRUD using mongo 
+        let result = await variableModelName.functions
+        
+        let result = await User.create({dbKeyName : value},{},{})
+
+        await User.find({}) -> fetches all data 
+        await User.findById(id) -> fetches by id 
+        await User.findByIdAndUpdate(id,{key : value})
+        await User.findByIdAndDelete(id)
+        await User.findOne({})
+        await User.findOneAndUpdate({})

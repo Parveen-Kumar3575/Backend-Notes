@@ -1,0 +1,24 @@
+1) JS base backend me hum mainly teen chiz se deal krte hai : 
+    - data 
+    - file 
+    - third party api 
+
+2) File structure 
+    => node modules 
+    => package.json 
+    => package-lock.json 
+    => .env 
+    => src/
+        - index.js  : DB connects 
+        - app.js  : config, cookie, urlencoded
+        - constants.js : enums, DB name (aeroplane seats ananology , teen seats hai agr koi chauthi book krde fir)
+
+        - DB/
+        - Models/
+        - Controllers /
+        - Routes /
+        - Middlewares /
+        - utils /
+        - more (depends)
+    
+    => Readme.md

@@ -1,0 +1,27 @@
+1) JWT authentication kya hai ? JSON web token 
+    👉 JWT ek stateless authentication mechanism hai jisme server user ko ek signed token deta hai, jise har request me 
+        verify karke user authenticate kiya jata hai, bina server-side session store kiye.
+
+2) JWT Vs session auth 
+    | Feature        | Session Auth | JWT       |
+    | -------------- | ------------ | --------- |
+    | State          | Stateful     | Stateless |
+    | Storage        | Server       | Client    |
+    | Scalability    | Low          | High      |
+    | Mobile support | Hard         | Easy      |
+
+3) JWT auth vs session auth 
+    a) Session auth 
+        - user login 
+        - session id generate and give to user 
+        - when request, session id with cookie is send and authenticate
+
+    b) JWT auth 
+        Login → token mil gaya
+        Har request me token bhejna
+
+4) why JWT over session 
+    - stateless 
+    - no memory takes 
+    - scalable 
+    

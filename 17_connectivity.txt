@@ -1,0 +1,30 @@
+1) import vs require 
+    - import is latest and asynchronous 
+    - require is old and synchronous 
+
+    when we import express instead of require("express") it shows module error 
+    to enable it add field : 
+                            type : module 
+                            in pckage.json
+
+2) port = process.env.PORT || 3000 
+3) tool chain / bundlers same -> percel, vite
+
+4) CORS 
+    cors means cross origin matlab agr humara server kisi alag domain pr chlra hai to hum ye nahi chahte ki koi bhi aa kar uspe 
+    request krke data le jaaye 
+
+    humara port + url dono same hona chahiye server aur backend ka for connectivity and data exchange 
+     hum allow b kr skte hai server pr ki koi b request krke data le jaaye jause github ki api koi b data le jata hai 
+
+
+     we can whitelist by this library which origin can get acess to our server 
+
+5) Axios 
+    - ek library hai jo api request krne k lie use hoti hai 
+
+    why it is use over fetch in production ? 
+        - fetch me manually .json me convert karo but isme automatic ho jata hai 
+        - Error handling is better in this 
+
+6) proxy is use for solving cors problem

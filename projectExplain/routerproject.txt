@@ -1,0 +1,11 @@
+🔹 Routing + Navigation
+
+👉 “I used React Router for defining routes and managing navigation between different pages.”
+
+👉 “For navigation links, I used NavLink instead of Link.”
+
+👉 “NavLink helps in identifying the active route, so I was able to apply active styling to the current page link, 
+    which improves user experience.”
+
+🔹 UI Part
+👉 “For styling, I used Tailwind CSS to build a responsive and clean UI with reusable components.”

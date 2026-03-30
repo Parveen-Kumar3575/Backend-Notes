@@ -1,0 +1,38 @@
+1) 4.18.3 
+    1st part (4) -> major /  breaking up 
+        # this changes when big changes is done , old version might stop working 
+        # example -> 4.13.1 -> 5.11.1
+        # fs.writeFile(path,text,callback) -> new version might remove it completely 
+
+    2nd part -> recommended bug fix (for security purposes)
+        # this changes when new features is added, but old version still works 
+        # exmple = node js add a new api -> fs.promises.readFile()
+
+    3rd part -> minor fixes, optional to install (patch)
+        # this is bug fixes only , no code break , no new features
+        # may be they fix -> memory leak, security issue 
+
+    ** read as 4th version, 18 is a bug fix release, 3 is a minor release
+
+
+
+2) Symbols of versions 
+    In npm and Node.js, version numbers in package.json can use symbols to control which versions are allowed during install or
+    update.
+
+    a) Exact versions ("4.18.3")
+        only install 4.18.3 , with no automatic updates 
+
+    b) caret ^ (^4.18.3)
+        allowed minor + patch updates only and not major , means 4 is freeze and 18 , 3 can be update 
+
+    c) Tilde (~4.18.3)
+        alllowed patch to be update and freezes major + minor , means 4 and 18 is freeze but 3 can be change 
+
+    d) greater than (>4.18.3)
+        allowed anything greater than this 
+    
+    e) greater than equal to, less than (<)
+    f) Range >=4.18.0 <5.0.0
+    g) express : "latest" / express : "*"
+        means latest version , not recommended, very risky for production

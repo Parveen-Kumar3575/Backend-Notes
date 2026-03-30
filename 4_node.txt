@@ -1,0 +1,47 @@
+WORKING OF NODE JS 
+1) when client request to server, suppose server is written in nodejs 
+2) client request then this request is received by event queue, and then it is picked by event loop in FIFO manner 
+3) then it is analyzed whether code is blocking or non-blocking 
+4) non-blocking (asynchronous) code is executed simpy and then response is send back 
+5) Blocking (synchronous) code is went through other phase 
+    - it is solved by event pool (collection of threads, by default there are 4 threads)
+    - thread / worker ki trah hai, jo hume kuch kaam kreke deta hai 
+    - by default 4 threads hote hai , agr 4 request se jada aa gyi to bohot wait krna padega 
+    - * thats why it is always preffered to write non-blocking code (jo response baad me deta hai , code block nahi krta)
+
+base on chatgpt :- 
+1) request by client comes in event loop 
+2) event loop checks code is blocking or non-blocking 
+     blocking :- it makes main thread busy and all work is freeze until it is completed
+     non blocking :- it works in background, after task completion result/callback comes in event queue and executed by event loop 
+
+
+=> Thread pool and worker threads 
+    Thread pool libuv dwara manage kiya gaya threads ka group hota hai jo I/O aur background tasks ko handle karta hai, jabki 
+    worker threads developer dwara create kiye jaate hain aur CPU-intensive tasks ko parallel execute karne ke liye use hote hain.
+
+    | Feature               | I/O Task   | CPU Task           |
+    | --------------------- | ---------- | ------------------ |
+    | Nature                | Waiting    | Processing         |
+    | CPU use               | Low        | High               |
+    | Example               | API call   | Loop / calculation |
+    | Block karta hai?      | ❌ No       | ✅ Yes           |
+    | Handle kaun karta hai | libuv / OS | Worker thread      |
+
+
+
+=> Libuv library kya hai 
+    nodejs ka background engine jo async code ko sambhalta hai 
+    libuv handles : 
+        -> Event loop  : 
+        -> Thread pool : heavy tasks ko threads me run krta hai 
+        -> Async I/O
+
+
+=> Sync vs blocaking 
+
+    Sync / Async = “kaise execute hoga”
+👉 Blocking / Non-blocking = “rukega ya nahi”
+
+
+background me async task internal system (libuv + OS) ko de dia jata hai 

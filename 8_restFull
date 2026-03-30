@@ -1,0 +1,74 @@
+1) RESTFUL API 
+    restful api ek rule-following way hai api ko create krne ka , jisme server-client exchanges data using http methods 
+       # API → client aur server ke beech communication ka interface
+       # REST → API design karne ka standard / rules
+
+       ******  API bana sakte ho bina REST ke bhi
+               RESTful API = API jo REST rules follow kare
+
+2) SIX RULEs of Rest defined by roy fielding 
+    a) client server separation     
+        # both should be made independently 
+        # client is responsible for sending request and server is for dealing logical work 
+    
+    b) STATELESS 
+        # server prev state ko store nahi kr skta 
+        # har req me complete info honi chaiye 
+
+    c) Cacheable 
+        # server response browser ya proxy me save rehna chahiye 
+        # perfomance increases, server load decreases 
+
+    d) API structure should be good 
+        post/createUser -> post/user
+        post/updateUser -> patch/user
+
+    e) Layered system 
+        # Client ko pata nahi hota ki request direct server tak ja rahi hai ya kisi middleware / gateway se.
+        # benfit : security, scalability
+
+    f) Code on demand (optional)
+        # Server client ko executable code bhej sakta hai.
+        # ex - browser ko js bhejna 
+
+
+3) SSR vs CSR 
+    CSR -> client side rendering
+    a) client request to server , server sends response in json 
+    b) json is then converted into HTML and then rendered on browser 
+
+    SSR -> Server side rendering 
+    a) client requests to server, server generates HTML and sends on client 
+    b) client directly receives HTML and renders on browser 
+
+    CSR is slow becasue it first receives JSON , processes it then renders 
+    whereas SSR directly sends HTML and client directly render it 
+
+4) ** ALWAYS RESPECT ALL HTTP REQUESTS 
+    developers usually use get and post for every work, they use get to read and post to create , update, delete 
+
+    but it is bad practice , there are different requests for different purposes 
+    get, post, put, patch, delete 
+
+    BAD practices -> GOOD pratices 
+        post/updateUser -> patch/user 
+        post/createUser -> post/user 
+        post/deleteUser  -> delete/user
+
+
+
+***  WHEN WE SHOULD JSON OR HTML TO CLIENT SIDE FROM SERVER SIDE ? 
+
+Server ka response format client type aur use-case par depend karta hai.
+
+1. HTML Response ---------
+    # Server HTML tab send karta hai jab client web browser ho aur page ko directly render karna ho. 
+    # Browser HTML ko directly display kar sakta hai, isliye traditional websites me server HTML response bhejta hai.
+
+2. JSON Response ---------
+    # Server JSON tab send karta hai jab client frontend application (jaise React app), mobile app, ya smart device ho. 
+    # JSON  me sirf data hota hai aur UI client side par generate ki jati hai.
+
+Summary:
+Traditional websites → HTML
+Modern web apps / APIs / devices → JSON

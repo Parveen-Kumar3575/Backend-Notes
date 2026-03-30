@@ -1,0 +1,24 @@
+1) Middleware
+    Middleware are function that acts like a middleman between request and response cycle, it can be use for authentication etc.
+    It can execute the following code : 
+        a) Execute any code.
+        b) Make changes to the request and the response objects.
+        c) End the request-response cycle.
+        d) Call the next middleware in the stack.
+
+
+    syntax : app.use((req,res,next)=>{
+        next // it is use to call requested or call next middleware
+    })
+
+2) Types of middleware 
+    a) application level  : app.use((req,res,next)=>{})
+    b) router level  : router.use((req,res,next))
+    c) 404 not found :  this is mention in last, use in every application, return message "Page Not Found"
+    d) Error handling : app.use((err,req,res,next)=>{})
+    e) Build in : 
+                express.json() -> when we want to accept and return data in json format 
+                express.urlencoded -> when we want to accept data through forms 
+                express.static() -> when we want to show data like images,videos etc.
+
+    f) Third party : use to add additional functionalities like - Helmet, Body-Parser, Morgan, CORS

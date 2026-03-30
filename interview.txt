@@ -1,0 +1,111 @@
+1) module js file VS common js file 
+    => module : it is ES6 module file means which has modern code 
+    => common : it is old js file means which contains old code 
+
+
+2) .js VS .mjs VS .cjs
+
+    a) .js (Common js ) - its behavior depends on package.json , if pacakge .json has code { type : module } then it is module file,
+                            else it is common js .
+
+    b) .cjs - forcefully common js , doesnt matter what is written inside .cjs
+    c) .mjs - forcefully module js
+
+3) import VS require 
+    Point           | require (CommonJS)        | import (ES Modules)
+    -------------------------------------------------------------------
+    System          | CommonJS                 | ES Modules (modern)
+    Nature          | Synchronous              | Asynchronous (module loading)
+    Use location    | Kahin bhi use ho sakta   | Sirf top-level pe use hota hai
+    Syntax          | Simple                   | Clean & structured
+    Use case        | Old Node.js projects     | Modern apps (React, MERN)
+
+
+4) how to handle exception in nodejs ? 
+    a) try catch 
+    b) Error first callbacks 
+    c) promise .catch 
+
+
+5) What is stream and its types ? 
+    => Stream is a way to handle data in chunks instead of loading it all at once. 
+    => types : readable, writable, duplex, transform 
+
+        normal process -----------
+                fs.readFile('big.txt', (err, data) => {
+                    // yaha pura data ek baar me aata hai
+                    });
+
+        stream process ------------
+                const stream = fs.createReadStream('big.txt');
+
+                    stream.on('data', (chunk) => {
+                    // yaha data thoda-thoda aa raha hai
+                    });
+
+
+6) Buffer kya hai ? 
+    - buffer ek Temporary memory hai jisme raw data store hota hai (RAM me)
+    - when we handle img,video, file etc. it is all binary , this binary data is handle using buffer 
+    
+    🔹 Problem kya hai (without Buffer)?
+        Maan le tu:
+
+        image upload kar raha hai
+        video stream kar raha hai
+        file read kar raha hai
+
+        👉 Ye sab text nahi hote, ye binary data hote hain
+
+        ❌ String me handle karega → data corrupt ho jayega
+        ❌ JSON me daalega → kaam hi nahi karega 
+
+    🔥 Yaha Buffer ka role aata hai
+    👉 Buffer = raw binary data ko safe handle karne ka tarika
+
+        app.post('/upload', (req, res) => {
+                console.log(req.file.buffer);
+                });
+
+7) environment variables ? 
+    environment variable ek sensitive variables hote hai jo .env files k andr likhe hota hai , for security purposes . 
+        this file is named : .env 
+            PORT=5000
+            DB_PASSWORD=abc123
+            API_KEY=xyz456
+
+        it can be imported like : 
+            require('dotenv').config();
+            console.log(process.env.PORT);
+
+8) How node js manages memory ? 
+    - it uses automatic garbage collection which is manage by v8 engine 
+
+9) How do you manage callback hell ? 
+    - before : inner then inner then inner functions 
+    - after : async await 
+
+10) CORS ? 
+    - it stands for cross-origin resource sharing 
+    - ye decide krta hai ki ek website dusri website k server se data le skte hai ya ni 
+    - port 3000 for frontend , 5000 for backend 
+        -> browser will not allow to exchange data coz of security reason but it can be allow using CORS 
+        -> install and import CORS : app.use(cors())
+        -> allow specific port : app.use(cors({ origin: "http://localhost:3000" }))
+
+
+11) Clustering 
+    - ek hi app k multiple copies bana k chalan to increase performance 
+    - ek kaam ko ek process ki jagah multiple processes me chalana 
+
+12) core modules - inbuilt modules like fs, http, path, os , events 
+13) SetTimeout vs SetImmediate 
+        setTimeout schedules execution after a minimum delay in the timers phase, while setImmediate executes callbacks in the 
+        check phase, typically after I/O operations.
+
+14) What is server in node js ?
+    A server listens for incoming HTTP requests and sends back responses. Node.js can easily set up lightweight servers without
+    any external web server like Apache or Nginx.
+
+15) Event Emitter in nodejs ? 
+        event emmitter lets you handle and create custom events in nodejs .

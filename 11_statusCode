@@ -1,0 +1,56 @@
+
+1) what is status code ?
+    HTTP Status Codes wo numbers hote hain jo server client (browser / frontend / Postman) ko batata hai ki request ka result
+    kya hua Jab tum res.send() ya res.end() karte ho Express me, tab server ek status code + headers + response body bhejta hai.
+
+    syntax : res.status(code).send("body")
+
+2) Types of status code 
+
+    Status codes mainly 5 categories me hote hain:
+
+    1️⃣ Informational
+
+        Ye codes batate hain ki request receive ho gayi hai aur process ho rahi hai.Real life me rarely use hote hain.
+
+        Common example:
+        100 Continue → request continue karo
+    
+
+    2️⃣ Success
+
+        Matlab request successfully complete ho gayi.
+
+        Common codes:
+        200 OK -  Request successful, sabse common hai : res.status(200).send("Success")
+        201 Created - Jab server par naya resource create ho jaye, Mostly POST request me use hota hai 
+        204 No Content -  Request successful but koi response body nahi
+
+    3️⃣ Redirection
+
+        Client ko dusri location par redirect karna hota hai.
+
+        301 Moved Permanently - URL permanently change ho gaya
+
+        302 Found - Temporary redirect
+        res.redirect("https://google.com")
+
+
+    4️⃣ Client Error
+
+    Matlab galti client ki hai (frontend / user request me).
+
+    Important codes:
+        400 Bad Request - Request format galat
+        401 Unauthorized - Login required
+        403 Forbidden - Access allowed nahi
+        404 Not Found - Resource exist nahi karta
+
+    5️⃣ Server Error (ye status na hi aye to accha hai )
+
+        Matlab server side problem hai. agr koi galti hmare code k logic me hoti hai then we send 500 status code 
+
+        Important codes:
+
+        500 Internal Server Error -  Server crash ya unexpected error
+        503 Service Unavailable - Server overloaded ya down

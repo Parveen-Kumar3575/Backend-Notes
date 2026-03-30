@@ -1,0 +1,60 @@
+“I have developed a Paste Management Application using React.”
+
+    👉 It allows users to:
+
+    create paste
+    update paste
+    view all pastes
+    view a specific paste
+
+🔹 Structure explain
+    👉 “The application is divided into 3 main pages using React Router:”
+
+    Home Page → used for creating and updating paste
+    All Paste Page → displays all saved pastes
+    View Paste Page → shows a single paste in detail
+
+
+🔹 State Management
+    👉 “For state management, I used Redux.”
+
+    All pastes are stored in global state
+    It helps in easy access across different pages
+    Avoids prop drilling
+
+
+🔹 Local Storage
+    👉 “I also used localStorage to persist data.”
+
+    So even after refresh, data remains
+    Redux state is synced with localStorage
+
+
+🔹 Routing
+    👉 “React Router is used for navigation between pages.”
+
+    Smooth navigation without reload
+    Dynamic routing for viewing specific paste
+
+
+🔹 Toast Notifications
+    👉 “I used react-hot-toast library for user feedback.”
+
+    Success message on paste creation
+    Error message if something fails
+    Better UX than alerts
+
+
+🔹 Hooks usage
+    👉 “I used React Hooks like:”
+
+    useState → manage local state
+    useEffect → sync with localStorage
+    useDispatch, useSelector → Redux
+
+
+🔥 Short Version (agar time kam ho)
+
+👉 “It is a React-based Paste Management App where users can create, update, and view pastes. I used Redux for global state,
+    React Router for navigation, and localStorage for data persistence. I also integrated toast notifications for better user 
+    experience.”

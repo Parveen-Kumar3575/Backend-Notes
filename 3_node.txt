@@ -1,0 +1,60 @@
+1) node - is a runtime environment to run js outside the browser.
+    ryan dahle ne chrome k v8 engine ko c++ k sath embed kiya aur nodejs uss project ka naam rakhna , jisse js outside browser run hui.
+    different engines for different browsers : 
+        - chrome : v8 engine 
+        - firefox : spider monkey 
+        - safari : apple
+
+2) Advantage of running js outside browser 
+    - we can create web server using js 
+    - js can talk to native machine because of c++
+    
+3) Features that node doesnt support 
+    node was mainly designed to handle js on server side , so some of the features were removed from v8 engine 
+    like : DOM,Bom api, rendering system etc.
+    if we run console.log(window) on node , then it will give error.
+
+
+4) Modular programming 
+    means code ko chhote chhote modules/files me divide krna taaki code organized rahe 
+    functional means code ko function me divide krna 
+
+5) require 
+    in backend like node.js require("") is use (same as import )
+    a) require("./file") => It  will find file in current directory
+    b) require("file") => it finds file in node directory 
+
+6) module.export vs exports.name = function
+
+    module.export - puri file me sirf yahi export hoga ,
+                    if exports is use in same file then it will be completely ignore ,
+                    if two module.export will use thenn it will overwrite previous one 
+
+    exports - it is use to send multiple func one by one , import of this will always retrn obj.
+
+
+7) File handling 
+    Summary:
+
+       a) Create file
+            writeFileSync
+            writeFile
+
+       b)  For read a file
+            readFileSync    => It can return value 
+            readFile = expect call back func  ,it cannot return value
+
+       c) append in file 
+            appendFileSync
+
+        d) Copy file
+            cpSync
+
+       e) For delete file
+            unlinkSync
+
+       f) For Statics
+            statSync
+
+       g) For creating a folder
+            mkdirSync

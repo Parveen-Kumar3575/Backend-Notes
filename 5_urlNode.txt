@@ -1,0 +1,33 @@
+1) URL - uniform resource locator 
+2) https://google.com/path?key="value"&key="value"
+
+   a) http : full form, it is a rule set for sending data between client and server
+            data is sent in plain text.
+
+    https : full form, it is secure 
+
+    HTTP VS HTTPS 
+    - In http, there is no ssl certificate , data is not send after encryption anyone in mid can attack or read data 
+    - https , have ssl certificate, data is encrypted and then send , data cannot be alter in mid, and not readable as well 
+
+    b) google.com 
+        - it is a domain name , basically friendly human readable name for IP adresses
+        - we cannot remember IP adress of every server thats why domain name is use 
+        - IP == domain name 
+    
+    c) /path 
+    d) ?key="value" -> query Strings, and it is separated by & (ampersand)
+
+3) if dependcies are there in package.json and node modules is deleted then that dependecies can be download again by just 
+    running "npm install" in terminal 
+
+
+    HTTP METHODS - GET, POST, PUT , PATCH , DELETE 
+    -> PUT : Original HTTP level:
+            PUT → file upload/replace
+
+            REST API level:
+            PUT → pura data object replace
+
+    -> PATCH : partial data update krna 
+    -> DELETE : data delete krna 

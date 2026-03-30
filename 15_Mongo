@@ -1,0 +1,76 @@
+1) SQL (structured Query Language) 
+    -> ye ek language hai jisse hum database k sath intereact kr skte hai 
+    -> Ex : data insert, delete, update 
+
+2) MySQL 
+    -> it is a software or tool where we store data 
+
+3) NOSql 
+    -> It is a type of db (not language , not software/tool)
+    -> which stores data in document format 
+    -> Ex : mongoDB, Redis, cassandra 
+
+4) MongoDB and Mongoose and mongosh and mongoDB compass
+    -> MongoDB : it is a type of db which stores data in document format (no tables)
+    -> Mongoose : it is a library(for nodejs), that lets intereaction with mongoDB easily
+    -> Mongosh : it is command line tool (terminal where we run monngodb directly )
+    -> Compass : it is GUI for interacting with mongoDB (GUI version of mongosh)
+
+5) MongoDB stores data in BSON format (binary object notation) and not in JSON (js object notation)
+6) BSON VS JSON 
+    | Feature     | JSON           | BSON                |
+    | ----------- | -------------- | ------------------- |
+    | Format      | Text           | Binary              |
+    | Readability | Human readable | Human readable nahi |
+    | Speed       | Slow           | Fast                |
+    | Size        | Kabhi bada     | Optimized           |
+    | Data Types  | Limited        | More types          |
+
+7) Mongod 
+    MongoDB (concept/software)
+    mongod = uska running engine ⚙️
+
+    👉 Agar mongod run nahi ho raha:
+    ❌ Database kaam nahi karega
+
+    App / mongosh / Compass
+          ↓
+        mongod  (server)
+          ↓
+        Database (storage)
+
+8) Projection and find 
+    -> find means kya dhundna hai 
+    -> Projection means kya dikhana hai , means konsi field exclude(0) ya include(1) karni hai 
+        find(filter, projection)
+
+        find({name : "Parveen"},{city : 0}) -> city excluded 
+        find({ $or : [{name : "veer"}, {age : {$lt : 50}}]}, {name : 1, gender : 1})
+
+9) Aggregation framework 
+    Data ko filter, group, calculate, reshape karke result nikalna
+
+    👉 Simple:
+    Data ko filter, group, calculate, reshape karke result nikalna
+
+10) Aggregation pipeline 
+    steps ki chain jisme data ek stage se doosre stage me pass hota hai
+   
+    Simple:
+    Data → filter → group → sort → final result
+
+    1. $match
+        👉 Filter karta hai (like WHERE)
+
+    2. $group
+        👉 Same user ko combine karta hai
+        👉 $sum → total nikalta hai
+
+    3. $sort
+        👉 Result ko arrange karta hai
+
+11) MongoDB Atlas 
+    MongoDB ka cloud-based database service
+    
+    Atlas → already cloud pe ready hota hai 
+    👉 Tumhe bas connect karna hota hai

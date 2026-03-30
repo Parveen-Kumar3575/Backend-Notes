@@ -1,0 +1,31 @@
+1) why express came ?
+    node me server banana kaafi jada mushkil tha everything has to handle manually using switch and if else 
+    jo createServer tha uske andr sab manually handle hota tha 
+
+    👉 Node ka http module use karke server banana possible tha
+    👉 Lekin bohot messy aur repetitive ho jata tha
+
+    Problems:
+       a)  Manual route handling
+       b)  Body parsing manually
+       c)  JSON handle manually
+       d)  Middleware system nahi
+       e)  Code bada aur confusing ho jata
+
+
+2) Express 
+    it is a framework , and it is like abstract version of node.js 
+    we use app.get and all but behind the scenes it is converted into node's http server and server is created in http 
+
+    It solved following problem : 
+        ✔ Routing easy kar diya
+        ✔ Middleware system diya
+        ✔ JSON handling easy ki
+        ✔ Clean structure diya
+        ✔ Boilerplate kam kar diya
+
+3) app.method(path,handler)
+    app is an instance of express 
+    method is http method request 
+    path is path on the server 
+    handler is function executed when the route is matched. 

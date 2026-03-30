@@ -1,0 +1,16 @@
+envelop analogy 
+
+when we send envelope to other person, on the envelope we mention details like from,to,weight etc. 
+
+similarly when we request or response it contains extra info about packet which is headers like ip adress, content type etc.
+
+
+1) What is header ? 
+    HTTP headers are an important part of API request and response as they represent the meta-data assciated with the api req 
+    and response. 
+    Header carry info for the request and response body. 
+
+    It is good practice to use X-name before custom headers.
+
+
+2) res.setHeader("x-keyName","value")

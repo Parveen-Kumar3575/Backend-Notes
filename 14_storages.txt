@@ -1,0 +1,31 @@
+1) cookie 
+    cookie is a data which is store on browser 
+
+2) session 
+    - session is a user specific temporary data store on server 
+
+3) cookie vs localstorage  vs session 
+    Feature            | Cookie                 | LocalStorage           | SessionStorage
+    ----------------------------------------------------------------------------------------
+    Storage Size       | ~4 KB                  | ~5–10 MB              | ~5 MB
+    Standard           | HTML4 / HTML5          | HTML5                 | HTML5
+    Accessibility      | Any window/tab         | Any window/tab        | Same tab only
+    Data Lifetime      | Manually set (expiry)  | Until manually clear  | Till tab is closed
+    Storage Location   | Browser + Server       | Browser only          | Browser only
+    Sent with Request  | Yes (every request)    | No                    | No
+
+    👉 Cookies are automatically sent with every HTTP request to the server, while LocalStorage and SessionStorage are never 
+        sent automatically.
+
+        👉 Isliye:
+        Cookie ka size chhota (~4KB) hota hai
+        Kyunki agar bada hua → har request heavy ho jayegi → performance slow ❌
+
+
+4) Examples 
+    cookies : a) authentication  b) Tracking 
+    session : a) authentication  b) Multistep form  c) OTP temporary flow 
+    localstorage : a) theme, settings , preferences 
+
+    SessionStorage se authentication ho sakta hai?
+    👉 Yes, but tokens must be manually attached to requests, unlike cookies which are sent automatically. 

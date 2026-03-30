@@ -1,0 +1,85 @@
+1) Server Side VS Client side validation 
+    - server side me pehle request backend par jaati hai fir validate hota hai data the response ata hai 
+    - client side me saamne hi UI pr sath me error dikh jata hai 
+
+
+    Which one is use in real life ? 
+    👉 Frontend (Client-side)
+        Empty fields check
+        Format check (email, password length)
+
+    👉 Backend (Express-validator)
+        Final validation
+        Security
+        DB related checks
+
+    
+    If client side is fast then why we need server side validation ? 
+    ❗ Problem agar sirf ye hi use kare
+        Soch user form fill karta hai:
+
+        Password 2 letters ka dala
+        Form submit kiya
+        Server pe gaya → error aaya
+
+        👉 User ko wait karna pada ❌
+        👉 Experience bekar ho gaya ❌
+
+
+    agar backend par validation lagate hai to hacker bypass nahi kar pata but frontend par lagaye sirf to wo inspect par ja kr 
+    bypass kr leta hai data 
+
+
+2) Validation VS sanitization methods 
+    -> Validation methods me data ko check krte hai ki wo shi hai ya nahi 
+        like pass length, email includes @ 
+        It can throw error if not correct 
+
+    -> sanitization methods 
+        it is just a way to store clean data and do not throw error 
+         Like trimming, escape and unescape
+
+
+3) Steps :  
+    a) npm install express-validator 
+    b) const {body, validationResult} = require("express-validator")
+    c) let validationRegistration = [
+                 body("username").isEmpty().withMessage("Name is empty"),
+                 body("pssword").isLength({min : 8, max : 10}).withMessage("Message goes here")   
+                ]
+
+    d) app.post("/saveForm",validationRegistration,(req,res)=>{
+            const result = validationResult(req)
+            res.send(result)
+                })
+
+    Internally array is converted into multiple middlewares 
+    app.post("/register", middleware1, middleware2, handler);
+
+
+4) Validation methods 
+ 📌 1. Required & Length
+        notEmpty() → field required hai
+        isLength({ min, max }) → length control
+
+    2. Email & Password
+        isEmail() → email check
+        isStrongPassword() → strong password
+
+    4. Format Checks
+        isAlphanumeric() → username
+        isURL() → links
+        isMobilePhone() → phone
+
+
+    sanitization Methods 
+    📌 1. Cleaning (MOST USED)
+            trim() → spaces hatao
+            escape() → XSS protection
+
+        2. Type Conversion
+            toInt() → string → number
+            toBoolean() → true/false
+
+        .escape ->It converts the code into html entity so that even if script is entered in field it is store as normal text.
+        .unescape -> Text after escape is converted into normal
